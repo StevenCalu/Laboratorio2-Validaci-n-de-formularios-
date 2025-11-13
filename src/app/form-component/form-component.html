@@ -1,0 +1,95 @@
+<form [formGroup]="form" (ngSubmit)="save($event)" novalidate>
+  <h2>Formulario de Registro</h2>
+  <hr>
+
+  <p>
+    <label>Nombre Completo:</label><br>
+    <input type="text" formControlName="nombreCompleto">
+    <small *ngIf="nombreCompleto?.errors && nombreCompleto?.touched">
+      <span *ngIf="nombreCompleto?.hasError('required')">Campo requerido.</span>
+      <span *ngIf="nombreCompleto?.hasError('minlength')">Mínimo 5 caracteres.</span>
+      <span *ngIf="nombreCompleto?.hasError('maxlength')">Máximo 100 caracteres.</span>
+    </small>
+  </p>
+
+  <p>
+    <label>Número de cédula:</label><br>
+    <input type="text" formControlName="cedula">
+    <small *ngIf="cedula?.errors && cedula?.touched">
+      <span *ngIf="cedula?.hasError('required')">Campo requerido.</span>
+      <span *ngIf="cedula?.hasError('pattern')">Debe tener 10 dígitos numéricos.</span>
+    </small>
+  </p>
+
+  <p>
+    <label>Fecha de nacimiento:</label><br>
+    <input type="date" formControlName="fechaNacimiento">
+    <small *ngIf="fechaNacimiento?.errors && fechaNacimiento?.touched">
+      <span *ngIf="fechaNacimiento?.hasError('required')">Campo requerido.</span>
+    </small>
+  </p>
+
+  <p>
+    <label>Correo electrónico:</label><br>
+    <input type="email" formControlName="correo">
+    <small *ngIf="correo?.errors && correo?.touched">
+      <span *ngIf="correo?.hasError('required')">Campo requerido.</span>
+      <span *ngIf="correo?.hasError('email')">Formato de correo inválido.</span>
+    </small>
+  </p>
+
+  <p>
+    <label>País de residencia:</label><br>
+    <select formControlName="pais">
+      <option value="">Seleccione un país</option>
+      <option>Ecuador</option>
+      <option>Colombia</option>
+      <option>Perú</option>
+      <option>Chile</option>
+      <option>Argentina</option>
+    </select>
+    <small *ngIf="pais?.errors && pais?.touched">
+      <span *ngIf="pais?.hasError('required')">Debe seleccionar un país.</span>
+    </small>
+  </p>
+
+  <p>
+    <label>Sexo:</label><br>
+    <!-- ✅ Todos los radios con el mismo name -->
+    <input type="radio" name="sexo" value="Hombre" formControlName="sexo"> Hombre
+    <input type="radio" name="sexo" value="Mujer" formControlName="sexo"> Mujer
+    <input type="radio" name="sexo" value="Otro" formControlName="sexo"> Otro
+    <small *ngIf="sexo?.errors && sexo?.touched">
+      <span *ngIf="sexo?.hasError('required')">Seleccione una opción.</span>
+    </small>
+  </p>
+
+  <p>
+    <label>Biografía:</label><br>
+    <textarea rows="5" cols="40" formControlName="biografia"></textarea><br>
+    <small>{{ biografia?.value?.length || 0 }}/1000</small><br>
+    <small *ngIf="biografia?.errors && biografia?.touched">
+      <span *ngIf="biografia?.hasError('required')">Campo requerido.</span>
+      <span *ngIf="biografia?.hasError('minlength')">Debe tener mínimo 100 caracteres.</span>
+      <span *ngIf="biografia?.hasError('maxlength')">No puede exceder 1000 caracteres.</span>
+    </small>
+  </p>
+
+  <p>
+    <label>
+      <input type="checkbox" formControlName="terminos">
+      Acepto los términos y condiciones
+    </label>
+    <small *ngIf="terminos?.errors && terminos?.touched">
+      <span *ngIf="terminos?.hasError('requiredTrue')">Debe aceptar los términos.</span>
+    </small>
+  </p>
+
+  <p>
+    <input type="checkbox" id="captcha" (change)="verifyCaptcha($event)">
+    <label for="captcha"> No soy un robot</label>
+
+  </p>
+
+  <button type="submit" [disabled]="form.invalid || !captchaChecked">Enviar</button>
+</form>
